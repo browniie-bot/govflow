@@ -1,4 +1,4 @@
-FROM node:16.10.0-bullseye as compile-image
+FROM node:20.0.0-bullseye as compile-image
 
 RUN apt-get update && apt-get install -y --no-install-recommends make build-essential gcc libpq-dev git locales-all
 
@@ -12,7 +12,7 @@ WORKDIR $CODE_DIR
 COPY . .
 RUN make install
 
-FROM node:16.10.0-bullseye as build-image
+FROM node:20.0.0-bullseye as build-image
 
 RUN apt-get update && apt-get install -y --no-install-recommends postgresql-client make gettext locales locales-all
 
