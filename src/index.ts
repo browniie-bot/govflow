@@ -62,14 +62,13 @@ export async function createApp(): Promise<Application> {
     app.repositories = repositories;
     app.services = services;
 
-    if (config.sentryDsn) { app.use(Sentry.Handlers.requestHandler()); }
     // Use core middleware and mount routes.
     app.use(coreMiddlewares);
     if (middlewares && middlewares.length > 0) {
         app.use(middlewares);
     }
     app.use('/', coreRoutes);
-    if (config.sentryDsn) { app.use(Sentry.Handlers.errorHandler()); }
+    if (config.sentryDsn) { Sentry.setupExpressErrorHandler(app); }
     app.use(notFound, internalServerError);
 
 
